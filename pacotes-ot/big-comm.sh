@@ -50,7 +50,8 @@ pacotes=(
 big-bibata-cursor-theme
 big-hardware-info
 bigicons-papient
-biglinux-driver-manager
+
+biglinux-driver-manager # Agora depende de big-driver-manager-cli, que depende de nvidia-driver-assistant
 biglinux-settings
 comm-wallpapers-gnome
 comm-gnome-config
@@ -78,8 +79,11 @@ ttf-nerd-fonts-symbols-with-biglinux
 tts-biglinux
 )
 
-yay --needed --noconfirm --removemake --sudoloop -S "${pacotes[@]}" --overwrite \*
-sudo pacman --assume-installed install-grub -S comm-improve-compatibility
+yay --needed --noconfirm --removemake --sudoloop \
+--assume-installed nvidia-driver-assistant \
+-S "${pacotes[@]}" --overwrite \* && \
+sudo pacman --assume-installed install-grub -S comm-improve-compatibility || \
+return
 
 # # Aplicativo de temas
 # temp_dir="$(mktemp -d big-gnome-center.XXXXXXXXXX)"
@@ -108,4 +112,7 @@ gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 gsettings set org.gnome.desktop.interface cursor-theme "Bibata-Modern-Ice"
 gsettings set org.gnome.desktop.interface icon-theme 'bigicons-papient-dark'
+gsettings set org.gnome.Console custom-font 'FiraCode Nerd Font 10'
+gsettings set org.gnome.Console use-system-font false
+gsettings set org.gnome.Console transparency true
 fi
