@@ -163,6 +163,18 @@ config_gnome_shell() {
 	# ./gnome-shell-themes.sh                # Configurações de temas para aplicativos externos do Gnome Shell+
 	find "$install"/config/Gnome-Shell -type f -name "*.sh" -executable -exec {} \; # Executa todos os Scripts do diretório "config/Gnome-Shell", desde que tenham permissão de execução
 }
+config_gnome_shell_sequencia(){
+	echo "Efetuando configurações do Gnome Shell..."
+	sleeping 6
+	cd "$install"/config/Gnome-Shell || exit 1
+	bash gnome-shell-cursor-theme.sh
+	bash gnome-shell-icon-theme.sh
+	bash gnome-shell-set.sh
+	bash gnome-shell-themes-orchis.sh
+	bash gnome-shell-themes.sh
+	bash manjaro-gnome-layout-switcher.sh
+	bash gnome-shell-extensions.sh
+}
 
 config_custom() {
 	# Customizações do sistema com Scripts
@@ -192,6 +204,7 @@ detectar_vm
 pacotes_pacman
 pacotes_flatpak
 config_gnome_shell
+# config_gnome_shell_sequencia
 config_custom
 sincronizacao_diretorios
 
