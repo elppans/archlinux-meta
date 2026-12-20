@@ -10,7 +10,7 @@ copy-command = "wl-copy"
 
 annotation-size-factor = 2
 
-output-filename = "~/Pictures/Screenshots/screenshot_%Y%m%d_%H%M%S.jpg"
+output-filename = "~/Imagens/Screenshots/%Y-%m-%d-%H%M%S_screenshot.png"
 
 save-after-copy = true
 
