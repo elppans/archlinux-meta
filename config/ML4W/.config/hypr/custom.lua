@@ -143,3 +143,9 @@ hl.config({
         },
     },
 })
+
+-- ----------------------------------------------------- 
+-- ENVIRONMENT (Variaveis de Ambiente)
+-- ~/.config/hypr/conf/environment.lua
+-- -----------------------------------------------------
+hl.env("GTK_IM_MODULE", "simple") -- Módulo para gedit. Corrige suporte a caracteres especiais
