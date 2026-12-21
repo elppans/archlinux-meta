@@ -35,19 +35,47 @@ hl.exec_cmd("$HOME/.config/ml4w/scripts/ml4w-wallpaper --random ~/Imagens/wallpa
 -- hl.exec_cmd("/usr/local/bin/autostart.sh")
 
 -- ZapZap minimizado
--- hl.exec_cmd("flatpak run --command=zapzap com.rtosta.zapzap --hideStart")
+-- hl.exec_cmd("flatpak run --command=zapzap com.rtosta.zapzap --hideStart") -- Versao Flatpak
 
 -- Discord minimizado
--- hl.exec_cmd("flatpak run com.discordapp.Discord %U --start-minimized")
+-- hl.exec_cmd("flatpak run com.discordapp.Discord %U --start-minimized") -- Versao Flatpak
+-- hl.exec_cmd("/usr/bin/discord %U --start-minimized") -- Versao Nativa
 
 -- Steam em modo silencioso
--- hl.exec_cmd("flatpak run com.valvesoftware.Steam %U -silent")
+-- hl.exec_cmd("flatpak run com.valvesoftware.Steam %U -silent") -- Versao Flatpak
+-- hl.exec_cmd("/usr/bin/steam %U -silent") -- Versao Nativa
 
 -- Heroic Games Launcher
--- hl.exec_cmd("flatpak run com.heroicgameslauncher.hgl %U")
+-- hl.exec_cmd("flatpak run --command=heroic-run com.heroicgameslauncher.hgl") -- Versao Flatpak
 
 -- Telegram
--- hl.exec_cmd("flatpak run --command=Telegram org.telegram.desktop -autostart")
+-- hl.exec_cmd("flatpak run --command=Telegram org.telegram.desktop -autostart") -- Versao Flatpak
+-- hl.exec_cmd("/usr/bin/Telegram -autostart") -- Versao Nativa
+
+-- Problemas ao abrir Aplicativos Flatpak:
+--
+-- Se nao abrir um aplicativo e o teste no Terminal mostrar este erro: 
+-- bwrap: Can't make symlink at "$HOME"/.config/gtk-3.0: destination exists and is not a symlink
+--
+-- Renomeie o diretório gtk3 do aplicativo:
+-- mv ~/.var/app/com.heroicgameslauncher.hgl/config/gtk-3.0 ~/.var/app/com.heroicgameslauncher.hgl/config/gtk-3.0.bkp
+--
+-- Faça esta configuraçao nos arquivos globais:
+-- cp ~/.local/share/flatpak/overrides/global{,.bkp}
+-- sed -i 's#xdg-config/gtk-3.0:ro;##' ~/.local/share/flatpak/overrides/global
+-- sudo cp /var/lib/flatpak/overrides/global{,.bkp}
+-- sudo sed -i 's#xdg-config/gtk-3.0;##' /var/lib/flatpak/overrides/global
+-- Faça o mesmo para gtk-4.0:
+-- mv ~/.var/app/com.heroicgameslauncher.hgl/config/gtk-4.0 ~/.var/app/com.heroicgameslauncher.hgl/config/gtk-4.0.bkp
+-- sed -i 's#xdg-config/gtk-4.0:ro;##' ~/.local/share/flatpak/overrides/global
+-- sudo sed -i 's#xdg-config/gtk-4.0;##' /var/lib/flatpak/overrides/global
+--
+-- Efeito colateral: os apps Flatpak deixam de ler o tema GTK3 e GTK4 do host e usam o padrão do sandbox. Se algum app Flatpak ficar visualmente diferente, é por isso.
+--
+-- Para desfazer esta configuraçao, faça:
+-- mv ~/.local/share/flatpak/overrides/global{.bkp,}
+-- sudo mv /var/lib/flatpak/overrides/global{.bkp,}
+
 end)
 
 -- ----------------------------------------------------- 
