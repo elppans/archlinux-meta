@@ -28,6 +28,13 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 -- ----------------------------------------------------- 
 hl.on("hyprland.start", function ()
 
+-- Atualizar diretório de Wallpapers
+-- https://github.com/mylinuxforwork/wallpaper
+-- Instalação:
+-- git clone --depth 1 https://github.com/mylinuxforwork/wallpaper ~/Imagens/wallpaper
+-- Ativar esta linha apenas após clonar o repositório
+hl.exec_cmd("nm-online -q -t 30 && git -C ~/Imagens/wallpaper pull --ff-only")
+
 -- Setar Wallpaper RANDOM
 hl.exec_cmd("$HOME/.config/ml4w/scripts/ml4w-wallpaper --random ~/Imagens/wallpaper")
 
