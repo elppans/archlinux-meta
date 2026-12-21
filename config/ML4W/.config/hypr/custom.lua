@@ -113,7 +113,8 @@ hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd("sh -c 'hyprshot -m region -f \
 
 -- 
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/launcher.sh"), { description = "Open application launcher" })
--- hl.bind(mainMod .. " + CTRL + DELETE", hl.dsp.exec_cmd("qs ipc call power toggle"), { description = "Start Power Menu" }) --Nao funciona
+hl.bind(mainMod .. " + CTRL + DELETE", hl.dsp.exec_cmd("qs ipc call power toggle"), { description = "Start Power Menu" }) --Nao funciona
+hl.bind(mainMod .. " + CTRL + DELETE", hl.dsp.exec_cmd("ml4w-powermenu toggle"), { description = "Start Power Menu" }) -- Inicia menu para Desligar/Reiniciar/Etc...
 hl.bind(mainMod .. " + CTRL + HOME", hl.dsp.exec_cmd("~/.config/ml4w/scripts/ml4w-reload-statusbar"), { description = "Reload Status Bar" }) -- Recarregar barra superior
 hl.bind(mainMod .. " + HOME", hl.dsp.exec_cmd("~/.config/ml4w/scripts/ml4w-toggle-statusbar"), { description = "Toggle Status Bar" }) -- Desativar/Ativar Barra superior. Melhor visivel quando "Autohide" inativo.
 hl.bind(mainMod .. " + CTRL + END", hl.dsp.exec_cmd("~/.config/ml4w/scripts/ml4w-reload-dock"), { description = "Reload Dock" }) -- Recarregar barra inferior
